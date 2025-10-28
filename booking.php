@@ -21,6 +21,14 @@ $date   = isset($_POST['date']) ? trim($_POST['date']) : '';
 $time   = isset($_POST['time']) ? trim($_POST['time']) : '';
 $email  = isset($_POST['email']) ? trim($_POST['email']) : '';
 
+// ✅ Convert date and time formats before inserting
+if (!empty($date)) {
+    $date = date('Y-m-d', strtotime($date)); // Convert MM/DD/YYYY → YYYY-MM-DD
+}
+if (!empty($time)) {
+    $time = date('H:i:s', strtotime($time)); // Convert 12-hour → 24-hour (HH:MM:SS)
+}
+
 // Validate required fields
 if (empty($name) || empty($phone) || empty($date) || empty($time) || empty($email)) {
     die("Please fill all required fields.");
